@@ -1,0 +1,4 @@
+请阅读 `docs/PRD.md`，按 `.claude/skills/game-asset-pipeline/SKILL.md`、`.claude/skills/game-blender-modeling/SKILL.md` 与 `.claude/skills/game-lookdev-3d/SKILL.md` 完成：
+1. 搭建工程骨架，并派专职素材 Subagent 先按 PRD 实机相机距离与 FOV 推演各模型屏幕尺寸（S/M/L/XL 档），再按建模 Skill 的面数与贴图预算获取或批量生成 3D 模型、PBR 贴图与环境资产（若 PRD 写了超标面数，一律按 S≤450 / M≤1300 / L≤2400 / XL≤3800 主动降面，调用 `blender_helper.py build --tier` 核对预算，单模型最多返修 1 轮即止步）；
+2. 建立高画质 3D 渲染管线（镜头、运动背景、三点光+PMREM、ACES+Bloom、基础特效与最小可玩场景），用 Playwright 真机截图与连续帧序列自审视觉定调；
+3. 更新 `docs/progress.md` 并提交 git。

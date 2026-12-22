@@ -1,0 +1,1 @@
+独立整游终审发现了阻断问题。请先阅读 `docs/final-review.md`、`docs/PRD.md` 与 `docs/progress.md`，严格针对 `blocking_issues` 逐项根治修复（避免顺手大重构引入新问题），完成后重新运行 `npx tsc --noEmit`、Vitest 全部单测、无画面平衡校验、`npm run build`（真·单文件双击 `dist/index.html`）以及 `file://` 无头浏览器零报错复验，更新 `docs/progress.md` 并提交 git。

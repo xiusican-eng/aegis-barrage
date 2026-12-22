@@ -1,0 +1,279 @@
+[
+  {
+    "path": "public/assets/hdri/space_1k.hdr",
+    "source": "polyhaven",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/satara_night_no_lamps_1k.hdr",
+    "license": "CC0",
+    "sha256": "2184494e4ac9b2ff94ad0f02fb1d26bcee356658f9693b56507b8335db546064"
+  },
+  {
+    "path": "public/assets/textures/Metal049A/Metal049A_1K-JPG_Color.jpg",
+    "source": "ambientcg",
+    "source_url": "https://ambientcg.com/get?file=Metal049A_1K-JPG.zip",
+    "license": "CC0",
+    "sha256": "cd7c77ceb830ebd343e0932a79eac6ce53bbea20bda4acbf90fc972e063c822a"
+  },
+  {
+    "path": "public/assets/textures/Metal049A/Metal049A_1K-JPG_Metalness.jpg",
+    "source": "ambientcg",
+    "source_url": "https://ambientcg.com/get?file=Metal049A_1K-JPG.zip",
+    "license": "CC0",
+    "sha256": "955c204d8ad19266d274d104fcf4389fd0eb5beb13f255f9655ae9b462bafa82"
+  },
+  {
+    "path": "public/assets/textures/Metal049A/Metal049A_1K-JPG_NormalGL.jpg",
+    "source": "ambientcg",
+    "source_url": "https://ambientcg.com/get?file=Metal049A_1K-JPG.zip",
+    "license": "CC0",
+    "sha256": "ba911be8181c6df93dd19830f49dcaa09e73f09a3465125f081625ef9db45510"
+  },
+  {
+    "path": "public/assets/textures/Metal049A/Metal049A_1K-JPG_Roughness.jpg",
+    "source": "ambientcg",
+    "source_url": "https://ambientcg.com/get?file=Metal049A_1K-JPG.zip",
+    "license": "CC0",
+    "sha256": "2a515232677e0bb8ba1f5b376d9c7650af04210cdf16a314adbec5c47cf101d2"
+  },
+  {
+    "path": "public/assets/models/aegis.glb",
+    "source": "blender-procedural",
+    "script": "scripts/blender/build_enemies_batch.py",
+    "blender_version": "5.3.0",
+    "license": "project-original",
+    "tier": "M",
+    "sha256": "3d274791fcc44b95aeed8e3c469ec44c83d7243ca3b158a406c77ecc092e0479",
+    "triangles_est": 976,
+    "size_bytes": 73152
+  },
+  {
+    "path": "public/assets/models/wasp.glb",
+    "source": "blender-procedural",
+    "script": "scripts/blender/build_enemies_batch.py",
+    "blender_version": "5.3.0",
+    "license": "project-original",
+    "tier": "S",
+    "sha256": "73c7d0bcf920c82df0bb9f2366b43eb51cbc342e06027dc002a4339612eb604f",
+    "triangles_est": 316,
+    "size_bytes": 26692
+  },
+  {
+    "path": "public/assets/models/wraith.glb",
+    "source": "blender-procedural",
+    "script": "scripts/blender/build_enemies_batch.py",
+    "blender_version": "5.3.0",
+    "license": "project-original",
+    "tier": "M",
+    "sha256": "84188d28bba7725eb1cdb570009b937862baab9f980f372c063d27987618eb73",
+    "triangles_est": 920,
+    "size_bytes": 67784
+  },
+  {
+    "path": "public/assets/models/razor.glb",
+    "source": "blender-procedural",
+    "script": "scripts/blender/build_enemies_batch.py",
+    "blender_version": "5.3.0",
+    "license": "project-original",
+    "tier": "M",
+    "sha256": "8fa0023dd99a8cfbf1f278389ce70b5768a21dbff06a0adde1435a86dba4b8d9",
+    "triangles_est": 808,
+    "size_bytes": 60476
+  },
+  {
+    "path": "public/assets/models/pod.glb",
+    "source": "blender-procedural",
+    "script": "scripts/blender/build_enemies_batch.py",
+    "blender_version": "5.3.0",
+    "license": "project-original",
+    "tier": "M",
+    "sha256": "c9f6fa7495dc19ae70d2299d418c7953ae533efbe36f48bc9545ad51bb004586",
+    "triangles_est": 884,
+    "size_bytes": 66164
+  },
+  {
+    "path": "public/assets/models/sower.glb",
+    "source": "blender-procedural",
+    "script": "scripts/blender/build_enemies_batch.py",
+    "blender_version": "5.3.0",
+    "license": "project-original",
+    "tier": "M",
+    "sha256": "70a6cdfdc683944a7d4e9a57825b483eced82e2125208fcc8428ec794f8e359f",
+    "triangles_est": 1216,
+    "size_bytes": 88140
+  },
+  {
+    "path": "public/assets/models/lancer.glb",
+    "source": "blender-procedural",
+    "script": "scripts/blender/build_enemies_batch.py",
+    "blender_version": "5.3.0",
+    "license": "project-original",
+    "tier": "M",
+    "sha256": "db439d348065326690b016e4317fac8740a22473626273c19704111e0b31fb99",
+    "triangles_est": 864,
+    "size_bytes": 63500
+  },
+  {
+    "path": "public/assets/models/helix.glb",
+    "source": "blender-procedural",
+    "script": "scripts/blender/build_enemies_batch.py",
+    "blender_version": "5.3.0",
+    "license": "project-original",
+    "tier": "M",
+    "sha256": "047f580a28a1efe813826f3c2de2d6d7205092d29b75bfb491d3c541c77c9676",
+    "triangles_est": 788,
+    "size_bytes": 60152
+  },
+  {
+    "path": "public/assets/models/bulwark.glb",
+    "source": "blender-procedural",
+    "script": "scripts/blender/build_enemies_batch.py",
+    "blender_version": "5.3.0",
+    "license": "project-original",
+    "tier": "M",
+    "sha256": "8f2cded11eac727ea264233f250d7257368a4723e17dfd13e50851a76258bcc5",
+    "triangles_est": 704,
+    "size_bytes": 55460
+  },
+  {
+    "path": "public/assets/models/manta.glb",
+    "source": "blender-procedural",
+    "script": "scripts/blender/build_enemies_batch.py",
+    "blender_version": "5.3.0",
+    "license": "project-original",
+    "tier": "M",
+    "sha256": "ef7312549eefdec448721734142f205b96df8936d1cfbc83d7ccda3ee9640b48",
+    "triangles_est": 832,
+    "size_bytes": 62132
+  },
+  {
+    "path": "public/assets/models/crab.glb",
+    "source": "blender-procedural",
+    "script": "scripts/blender/build_enemies_batch.py",
+    "blender_version": "5.3.0",
+    "license": "project-original",
+    "tier": "M",
+    "sha256": "f169f646094f18ceb4c430753cea63dd7153009ee31f5e938f5b733bdef24be3",
+    "triangles_est": 1288,
+    "size_bytes": 95040
+  },
+  {
+    "path": "public/assets/models/drone.glb",
+    "source": "blender-procedural",
+    "script": "scripts/blender/build_enemies_batch.py",
+    "blender_version": "5.3.0",
+    "license": "project-original",
+    "tier": "S",
+    "sha256": "63ab6d21a748fdc275b8bb4e4894b67bd0bb6d9802d63d4d9bba0efa5d572fd0",
+    "triangles_est": 196,
+    "size_bytes": 17660
+  },
+  {
+    "path": "public/assets/models/turret.glb",
+    "source": "blender-procedural",
+    "script": "scripts/blender/build_enemies_batch.py",
+    "blender_version": "5.3.0",
+    "license": "project-original",
+    "tier": "S",
+    "sha256": "92d20467c8da3b7372cc40163ccff3feccfd8e0d928e5794338db2b5d28e462a",
+    "triangles_est": 284,
+    "size_bytes": 24152
+  },
+  {
+    "path": "public/assets/models/shield_node.glb",
+    "source": "blender-procedural",
+    "script": "scripts/blender/build_enemies_batch.py",
+    "blender_version": "5.3.0",
+    "license": "project-original",
+    "tier": "S",
+    "sha256": "0d5ea5d9f7a85697c6c7d133dc359a9a37c58eb7234cdf7e766f6d17812a0d60",
+    "triangles_est": 276,
+    "size_bytes": 24364
+  },
+  {
+    "path": "public/assets/models/asteroid_01.glb",
+    "source": "blender-procedural",
+    "script": "scripts/blender/build_enemies_batch.py",
+    "blender_version": "5.3.0",
+    "license": "project-original",
+    "tier": "M",
+    "sha256": "fe0dd62206a975362fc1f61fa22f45e23c0d034491d0983f20c23abb0575a5cb",
+    "triangles_est": 678,
+    "size_bytes": 72648
+  },
+  {
+    "path": "public/assets/models/asteroid_02.glb",
+    "source": "blender-procedural",
+    "script": "scripts/blender/build_enemies_batch.py",
+    "blender_version": "5.3.0",
+    "license": "project-original",
+    "tier": "M",
+    "sha256": "4258174ee8153bf905f51a36c25caa721767144ab07dd6f81b20ef7ea014e5e7",
+    "triangles_est": 678,
+    "size_bytes": 72664
+  },
+  {
+    "path": "public/assets/models/asteroid_03.glb",
+    "source": "blender-procedural",
+    "script": "scripts/blender/build_enemies_batch.py",
+    "blender_version": "5.3.0",
+    "license": "project-original",
+    "tier": "M",
+    "sha256": "5ba582de4beacb93fbed2b391b6a3dcf4bb08db99594a735e0f3b0eb6b3976db",
+    "triangles_est": 678,
+    "size_bytes": 72600
+  },
+  {
+    "path": "public/assets/models/carrier.glb",
+    "source": "blender-procedural",
+    "script": "scripts/blender/build_capital_ships.py",
+    "blender_version": "5.3.0",
+    "license": "project-original",
+    "tier": "L",
+    "sha256": "0a5ebe14395e080a3be043fe7fc7a69913e1bd249d8fe1cc9e04a2108f292cce",
+    "triangles_est": 2304,
+    "size_bytes": 166424
+  },
+  {
+    "path": "public/assets/models/serpent.glb",
+    "source": "blender-procedural",
+    "script": "scripts/blender/build_capital_ships.py",
+    "blender_version": "5.3.0",
+    "license": "project-original",
+    "tier": "L",
+    "sha256": "e765397f8f0c4f28de6c9598a1b8235b653b242457883ab45e2b0e0f11cd49a0",
+    "triangles_est": 1780,
+    "size_bytes": 133052
+  },
+  {
+    "path": "public/assets/models/dreadnought.glb",
+    "source": "blender-procedural",
+    "script": "scripts/blender/build_bosses.py",
+    "blender_version": "5.3.0",
+    "license": "project-original",
+    "tier": "L",
+    "sha256": "1fd665ce0c8e97f13299c5d7d6e16f142790cee0c6b3e9e7f2eead56cac21ba1",
+    "triangles_est": 2124,
+    "size_bytes": 158292
+  },
+  {
+    "path": "public/assets/models/hive_lord.glb",
+    "source": "blender-procedural",
+    "script": "scripts/blender/build_bosses.py",
+    "blender_version": "5.3.0",
+    "license": "project-original",
+    "tier": "L",
+    "sha256": "82a133bfc3c699903739fd5c9494bd7335d56280c3593d17dd66ceadf2699224",
+    "triangles_est": 2324,
+    "size_bytes": 176660
+  },
+  {
+    "path": "public/assets/models/leviathan.glb",
+    "source": "blender-procedural",
+    "script": "scripts/blender/build_leviathan.py",
+    "blender_version": "5.3.0",
+    "license": "project-original",
+    "tier": "XL",
+    "sha256": "a206a5f1b1ee573fc5d11c28042e65416acad19a0d973a0a4ed9ec561fd2107e",
+    "triangles_est": 3748,
+    "size_bytes": 1738332
+  }
+]

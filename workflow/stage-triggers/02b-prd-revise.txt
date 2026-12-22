@@ -1,0 +1,1 @@
+独立 PRD 评审给出了修订意见。请阅读 `docs/prd-review.md` 与 `.claude/skills/game-prd-writer/SKILL.md`，针对所有阻断项一次性修订 `docs/PRD.md`，更新 `docs/progress.md` 并提交 git。如需复算 DPS/TTK 或经济数值表，直接用简短 Python/Node 脚本算完再落笔（不要纯脑内冗长心算），并优先用分段精准编辑修订阻断项。

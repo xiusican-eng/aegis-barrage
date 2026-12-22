@@ -1,0 +1,3 @@
+{USER_FEEDBACK}
+
+请结合上述反馈，先阅读 `docs/PRD.md`、`docs/progress.md` 及相关 `.claude/skills/`（按涉及维度按需加载），先定位根因再精准修改，完成后重新运行编译、单测、自动化体验体检与真机截图/动态帧复核，重新 `npm run build` 更新构建产物，记录改动到 `docs/progress.md` 并提交 git。

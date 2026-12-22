@@ -1,0 +1,51 @@
+{
+  "roles": {
+    "prd_writer": {
+      "model": "glm-5.4",
+      "effort": "max",
+      "max_output_tokens": 128000
+    },
+    "prd_reviewer": {
+      "model": "glm-5.4",
+      "effort": "max",
+      "max_output_tokens": 128000
+    },
+    "assets_lookdev": {
+      "model": "k3.1-pro",
+      "effort": "high",
+      "max_output_tokens": 128000
+    },
+    "build_and_tune": {
+      "model": "deepseek-v4-1-flash-261017",
+      "effort": "max",
+      "max_output_tokens": 128000
+    },
+    "final_reviewer": {
+      "model": "glm-5.4",
+      "effort": "high",
+      "max_output_tokens": 128000
+    },
+    "polish": {
+      "model": "k3.1-pro",
+      "effort": "high",
+      "max_output_tokens": 128000
+    }
+  },
+  "max_turns_per_stage": {
+    "prd_writer": 60,
+    "prd_reviewer": 45,
+    "prd_revise": 45,
+    "assets_lookdev": 200,
+    "build_and_tune": 380,
+    "final_reviewer": 55,
+    "final_fix": 120,
+    "polish": 160
+  },
+  "idle_timeout_seconds": 1200,
+  "quota_retry": {
+    "enabled": true,
+    "max_wait_seconds": 21600,
+    "poll_interval_seconds": 300,
+    "max_resumes": 12
+  }
+}

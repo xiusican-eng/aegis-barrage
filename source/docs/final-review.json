@@ -1,0 +1,117 @@
+{
+  "verdict": "NEEDS_REVISION",
+  "summary": "前 16 分钟可玩性与视觉水准很高：固定前向推进 / 全视口走位严格按 PRD 落实，12 原型 + 变体 + 3 小 Boss + 三阶段利维坦 + 4 类环境事件真实接入刷怪表，13 张卡全部有真实机制与独立单测，三档难度为纯数值梯度且 300 局模拟七项门禁全过，file:// 双击直开零报错零外链、61 fps。但 16:00 第三场小 Boss「双子无畏」一刷出就因模型键缺失抛出未捕获异常（Model not loaded: twin），渲染主循环当场死亡、画面永久冻结——任何真实玩家都不可能打到利维坦或通关；另有重力井实际无效、14:00 重型变体永不生成、主炮开火完全无声、被毁炮塔不消失、远层星云视差反向、导弹 Boss 单测弱通过需一并返修。",
+  "checks": [
+    {
+      "dimension": "prd_feature_fidelity",
+      "status": "FAIL",
+      "notes": "操控与视口 ✅：真机 D→x 50→68.2%、A→37.2%、W→y 78→49%、S→96.9%，弹道恒 −Z、玩家 rotation.y 从不改写（world.ts:457，game-renderer.ts:503-504）；边界由视锥∩Y=0 求解（view.ts:85-97），实测可达 X∈[7.8%,97.5%]、Y∈[7.7%,96.9%]，无中央方框；相机 FOV50/65°/D46 与 view.ts 一致。阵容 ⚠️：12 原型均可由 TIMELINE/AMBIENT_POOLS 刷出，精英 t≥200s、Mk.II t≥620s 接入；dreadnought/hive_lord/twin/leviathan 均在 TIMELINE（300/660/960/1200s）。❌ QA-01 twin 真机必崩（game-renderer.ts:608-609 → :468-470 throw）；❌ QA-02 重力井无效（world.ts:403-426 moveToward 先行抹平）；❌ QA-03 heavy 变体死配置（world.ts:716 + config.ts:578-583）；PRD 15:00 弹幕墙缺失（仅 780/1050s）。"
+    },
+    {
+      "dimension": "upgrade_ability_verification",
+      "status": "FAIL",
+      "notes": "npm test 29/29 通过（upgrades 22 + world 7）。13 张卡（12 张 PRD 卡 + reclaim 回收协议；PRD §4.3 标题写 13 张但表格 12 行）全部在 world.ts 有真实机制并有独立 Vitest 断言；首触发 导弹/脉冲 timer=min(timer,0.2)（world.ts:546,571）、僚机即时入列（:549-552）≤0.35s。真机：grant missiles×2 后在飞峰值 2 枚，C2-missiles.png 可见青绿纺锤 + 绿色弯曲飘带尾迹与主炮青白细弹双区分；主炮未对准 Boss 时其血量下降 0.9%≈2×45 伤，索敌池 world.ts:1120-1139 覆盖 enemies + bosses[].parts + 舰体且无阶段过滤。三选一纯双击路径 0:05 真实弹出，遮罩 rgba(3,7,16,0.86)、HUD inert。❌ QA-07：tests/upgrades.test.ts:200-214 把 Boss parts 全置 alive=false，damageDealt 可被主炮独立满足，唯一导弹断言为 missilesFired>0。"
+    },
+    {
+      "dimension": "balance_and_difficulty",
+      "status": "PASS",
+      "notes": "复跑 npm run sim:audit -- --games 20 --minutes 24（300 局，25 min）：report.after.json 与已提交 artifacts/sim-audit/report.json 逐字节一致，failures=[]。idle 胜率 0/0/0%，中位存活 24.6/21.6/16.4 s（<60/<40/<40）；active 胜率 81.3/63.7/18.8%（75–95/40–65/10–30 ✅，严格单调）；敌方开火率 0.829/0.855/0.956（≥0.40），offscreenShots=0；峰值 25/26/22 敌、275/284.5/278.5 弹（三档一致）；Boss 中位 TTK 33.2/31.2/30.6/77.6 s 全在窗口内，零死锁零崩溃（模拟层）；13 卡覆盖 131–230 次。难度纯度：world.ts 19 处 DIFFICULTY 读取均为数值乘子，TIMELINE/AMBIENT_POOLS/AMBIENT_CADENCE/caps 无难度分支。备注：标准局升级 54 次 > PRD 40–50（已记录取舍）；报告 medianDps 3091 与 DPS 模型不自洽疑为口径问题；balance.md §3 表格已过时。"
+    },
+    {
+      "dimension": "assets_and_polygon_budgets",
+      "status": "PASS",
+      "notes": "public/assets 22 GLB + Poly Haven 1K CC0 HDRI + AmbientCG Metal049A 4×1K CC0 JPG，共 6.04 MB ≤ 12 MB；MANIFEST 27 条含 source/source_url/license/sha256，source_url 仅溯源、运行时零引用，无缺图断链。直接解析 GLB 二进制：合计 24,666 三角面，最高 leviathan 3,748 ≤ 4,000 红线；S 196–316 / M 704–1,288 / L 1,780–2,324 均在 PRD §5.3 区间；无 Draco。dist/index.html 9,186,464 B 内联全部资产（data:model/gltf-binary 等），HTML 内 \"assets/models/*.glb 字串仅为虚拟模块映射键；dist/assets/ 为 Vite 原样复制的 public/ 副本，未被引用。"
+    },
+    {
+      "dimension": "visual_motion_and_readability",
+      "status": "FAIL",
+      "notes": "1600×900 真机：标题 / HUD / 暂停（TACTICAL HOLD，时间冻结）/ 三选一 / 结算布局清爽无重叠裁切；色相纪律 ✅ 冷=我方、暖=敌方、金=材料、青绿=导弹；5 帧动态条（artifacts/playtest/03、07）显示弹幕 +Z 下压、僚机 / 尾焰挂点对齐；光束起点 enemy.z+muzzle 与 sim 一致；HP 条 / 飘字用 renderer.camera 同源投影。❌ QA-04 audio.shot() 已实现（audio.ts:148）但 main.ts 16 种 audio 调用中无 shot，主炮持续开火无声；❌ QA-05 bossPartNodes 只在 hive_lord/leviathan 分支登记（game-renderer.ts:620-632），dreadnought/twin 被毁炮塔模型不隐藏；❌ QA-06 background.ts:27 远层星云 vWorld.z+uTime*3.2 向 −Z 上漂、横向与玩家同向，均与 PRD §2 相反。偏差：弹幕墙为 BoxGeometry(0.46³) 立方体非菱弹（:158）；Boss 血条在底部 84–91% 高度（style.css:63-64，PRD 顶部）；利维坦 P3 长枪紫色；敌机 / Boss 尾焰粒子从机头侧发出（:562,:654）。"
+    },
+    {
+      "dimension": "offline_singlefile_delivery",
+      "status": "PASS",
+      "notes": "Chrome headless 直开 file:///workspace/aegis-barrage/dist/index.html（无查询参数、不启 HTTP）：0 console.error / 0 console.warning / 0 pageerror / 0 失败请求 / 0 外部请求 / 0 网络 fetch（注入拦截器计数），请求列表仅 index.html 自身；WebGL 画布正常渲染；点击「开始出击」进入真实战斗（0:04 已 12 hostiles / 34 shots，0:05 首次三选一真实弹出）；无参数时 window.__GAME_PROBE__ 为 undefined；61 fps。dist/index.html（13:55）比全部 src/ 文件新，与源码同步。注：QA-01 为运行时逻辑崩溃，正式双击局到 16:00 必现 pageerror + 冻结，与交付链无关。"
+    },
+    {
+      "dimension": "code_hygiene_and_restart",
+      "status": "PASS",
+      "notes": "src/sim/ 零 three / DOM / Math.random / performance / Date.now（grep 仅 2 处英文注释）；xorshift32 可设种子 PRNG、60 Hz 固定步长（prng.ts:23 URLSearchParams 为 Web 全局，Node 可用）。world.reset（world.ts:252-302）清空 14 个实体数组、events、offeredUpgrades、upgrades、stats、boss 状态、全部计时器 / 游标 / 乘子并重建 rng；main.ts:106-107 重开清零 hitstop/slowmo。真机连续 3 次 start()：enemies/enemyBullets/missiles/drops/allies/bosses 全 0、HP 100、time≈0.08s、画面无残留（DOM 8 个匹配节点为隐藏池化节点）。小瑕疵：导弹 Mesh/飘带池 resetCombat 不 dispose（少量 GPU 泄漏）；?debug=1 下 __aegisQA__ 暴露可变钩子（PRD 写只读）；main.ts:160 键盘 300ms 防误触守卫 upgradeOpenedAt 从未赋值。"
+    }
+  ],
+  "blocking_issues": [
+    {
+      "id": "QA-01",
+      "dimension": "prd_feature_fidelity",
+      "file_hint": "src/render/game-renderer.ts:608-609（另 :468-470、:190-195、:36-42）",
+      "problem": "双子无畏（16:00 小 Boss 3）刷出即崩溃：updateBosses 用 boss.kind（'twin'）作模型键，而 models 表以 Object.values(MODEL_FILES) 建键（dreadnought 去重后不含 'twin'），createShip 在 models.get('twin') 为 undefined 时 throw new Error('Model not loaded: twin')，异常在 rAF 回调中未捕获，requestAnimationFrame(frame) 不再执行。真机复现：__aegisQA__.spawnBoss('twin') 后立即 pageerror，随后 1 s 内 world.time 零推进、画面冻结在 00:06。模拟层 TIMELINE 在 t=960 s 调用同一 spawnBoss('twin')，因此所有抵达 16:00 的真实局必然冻结，无人能打到利维坦或通关。Vitest / sim:audit 为纯模拟层，playtest-probe.mjs:321/339 与 validate-offline.mjs 只刷过 dreadnought/leviathan，全部漏检。",
+      "fix_direction": "在 updateBosses 中将 twin 映射到 dreadnought 模型（const modelName = boss.kind === 'twin' ? 'dreadnought' : boss.kind，并按 PRD §3.2 给双子 Mk.II 涂装），或改为经 MODEL_FILES[boss.kind] 解析文件名；在 playtest_probe.mjs 增加 spawnBoss('twin') 步骤并断言 pageerror===0 且 world.time 1 s 内推进 ≥0.9；验收：真机 seekBoss(959.5) 走自然时间轴刷出双子，连续 10 s 无报错、时钟持续推进。"
+    },
+    {
+      "id": "QA-02",
+      "dimension": "prd_feature_fidelity",
+      "file_hint": "src/sim/world.ts:403-426",
+      "problem": "重力井环境事件实际无效（PRD §3.6：8 m 内 4 m/s² 拉拽）。updatePlayer 先 moveToward(vx, tx, a·dt) 把速度拉回输入目标（150/180 m/s²），再 vx += g·dt（每帧 0.067 m/s），下一帧又被抹平；有效位移仅单帧积分 ≈0.07 m/s，比设计弱约 60 倍，玩家在漩涡内几乎无感，视觉与玩法脱节。",
+      "fix_direction": "把重力作为独立分量（在 moveToward 之前累加且不被其抹掉，或对位置二阶积分 x += g·dt²）；补 Vitest：静止玩家在井心 4 m 处 1 s 内被拉动 ≥2 m。"
+    },
+    {
+      "id": "QA-03",
+      "dimension": "prd_feature_fidelity",
+      "file_hint": "src/sim/world.ts:716；src/sim/config.ts:578-583",
+      "problem": "14:00 起的重型变体 Hornet / Raptor 永不生成（PRD §3.2/§3.4）。heavy 变体只在环境刷怪波中当 kind==='wasp'||'razor' 时以 24% 概率套用，但 heavyActive 在 t≥840 s 开启时 act 2/3 的 AMBIENT_POOLS 不含 wasp/razor，脚本波全部显式传 standard/elite/mk2；HEAVY_KINDS、VARIANTS.heavy 为死配置，整局不存在这两种敌机。",
+      "fix_direction": "14:00 后向 act 2/3 环境池加入 wasp/razor（或让脚本波在 heavyActive 后按概率套用 heavy）；sim:audit 增加各 variant 出现次数门禁。"
+    },
+    {
+      "id": "QA-04",
+      "dimension": "visual_motion_and_readability",
+      "file_hint": "src/audio.ts:148；src/main.ts",
+      "problem": "主炮开火完全无声（PRD §5.5 首条「开火（节流软 pew）」；用户原话要求「科幻打击音效都做得爽快一点」）。audio.shot() 已实现但全项目零调用（main.ts 的 16 种 audio 调用中无 shot），主炮 6.5 轮/s 持续开火零音效。",
+      "fix_direction": "在主炮齐射事件处（main.ts 处理 world.events 的 fire 事件处）调用 audio.shot()，保留其内部节流。"
+    },
+    {
+      "id": "QA-05",
+      "dimension": "visual_motion_and_readability",
+      "file_hint": "src/render/game-renderer.ts:620-632、:649",
+      "problem": "无畏级 / 双子无畏被毁炮塔模型不消失。bossPartNodes 只在 boss.kind==='hive_lord' 与 'leviathan' 分支登记，dreadnought/twin 的 turret_L/R 节点从未登记，part.alive===false 时无节点可隐藏；玩家按设计「先拆炮塔」后炮塔仍完整显示，只有底部血条文字变化。",
+      "fix_direction": "对所有带 parts 的 Boss 统一按 BOSS_PART_ANCHORS[part.key] 登记节点，摧毁时隐藏 + 爆炸 VFX。"
+    },
+    {
+      "id": "QA-06",
+      "dimension": "visual_motion_and_readability",
+      "file_hint": "src/render/background.ts:27",
+      "problem": "远层星云视差两轴反向（PRD §2：三层视差全部沿 +Z 卷动，横向 offsetX = −playerX·k）。采样坐标 vec2(vWorld.x − uPlayerX*0.035, vWorld.z + uTime*3.2) 使固定噪声特征随时间向 −Z（屏幕上方）漂移、横向与玩家同向，与中/近星层（:77 p.z + uTime*uSpeed → +Z 下落）相反；速度 3.2 m/s、k=0.035 亦偏离 PRD 的 2 m/s、0.02。",
+      "fix_direction": "改为 vec2(vWorld.x + uPlayerX*0.02, vWorld.z − uTime*2.0)；5 帧动态条中标注远层流向核对。"
+    },
+    {
+      "id": "QA-07",
+      "dimension": "upgrade_ability_verification",
+      "file_hint": "tests/upgrades.test.ts:200-214",
+      "problem": "导弹对 Boss 的实效单测为弱通过（PRD §6.2 要求「导弹真实转向并命中普通敌与旗舰核心」断言）。测试在第 208 行把 Boss 全部 parts 置 alive=false 只测舰体；damageDealt>before 可被主炮命中舰体独立满足，唯一导弹专属断言为 missilesFired>0，未证明导弹命中炮塔节点或核心。（功能本身存在：主审真机实测主炮未对准 Boss 时其血量下降 0.9%≈2×45；索敌池 world.ts:1120-1139 覆盖 enemies + bosses[].parts + 舰体且无阶段过滤。）",
+      "fix_direction": "测试中清空 playerBullets / 把主炮 fireTimer 置大，只统计导弹来源伤害，分别断言命中存活炮塔节点与 P3 核心。"
+    }
+  ],
+  "suggestions": [
+    "Boss 血条位置：PRD §6.1「Boss 期顶部血条」，实现在底部 84–91% 高度、31–69% 宽度（style.css:63-64），正压在玩家默认走位区上沿；建议移到顶部或把底板不透明度降到 ≤50%，避免 Boss 战遮挡下落弹幕。",
+    "快速重开残留结算：main.ts:388-391 死亡后 700 ms 的 setTimeout 读取模块级 world；若玩家在该窗口内按 Enter（:149-152 在 gameover 当帧即生效），定时器会对新局调用 ui.showEnding 把「战机损毁」盖到刚开的局上。建议 startGame 中 clearTimeout 或闭包捕获 world 并校验 mode。",
+    "视听润色：弹幕墙改橙色菱弹（game-renderer.ts:158 现为 BoxGeometry 立方体）；利维坦击杀 0.6 s 慢动作当前不可达（bossDefeated 与 mode='victory' 同帧 dt 归零，小 Boss 反而吃到），建议胜利转场延后 0.6 s；结算补「最高连击」（PRD §6.1，无 combo 统计）；导弹发射基准角 −π/2（world.ts:1102）致每批一律先向左飞，建议朝目标所在侧发射；导弹飘带锥度反向（最旧点最亮、弹头处为零）；敌机/Boss 尾焰粒子改到尾部（game-renderer.ts:562,:654）。",
+    "文档与数值同步：docs/balance.md「最终实测」表（88.7/62.5/18.8%、TTK 38.4/36.6/31.6/81.2 s）与 report.json（81.3/63.7/18.8%、33.2/31.2/30.6/77.6 s）不一致，Boss HP（利维坦 52k/36k/28k、双子 23k、蜂巢核心 14k）与 config.ts（62k/42k/32k、42k×2、20k）不符，三档难度终值（困难 bossHp 1.14 / 弹伤 5.9 / 护甲 3%、标准承伤 1.0）与 balance.md（1.18 / 6.5 / 6% / 0.95）不符；时间轴偏移（Twin 16:00、利维坦 20:00、Mk.II 10:20、缺 15:00 弹幕墙）需回写 PRD 或修正；sim:audit 的 medianDps=3091 口径疑有误；蜂巢领主「10 s 过载」因 world.ts:1935-1938 每次命中重置 overcharge 实为永久 +25%。"
+  ],
+  "meta": {
+    "reviewer": "game-final-review (independent read-only QA)",
+    "date": "2026-11-27",
+    "build": "dist/index.html 9,186,464 B @ 2026-11-27 13:55 (newer than all src/), branch feat/lookdev-vertical-slice @ f482f01",
+    "commands": [
+      "npm test → 29 passed (2 files, 1.0 s)",
+      "npm run sim:audit -- --games 20 --minutes 24 → 300 runs, failures=[], report byte-identical to committed artifacts/sim-audit/report.json (restored after run)",
+      "node tmp/final-review/offline-check.mjs → file:// pure path + QA hooks (direction/bounds/missiles/modal/restart), 0 errors, 61 fps",
+      "node tmp/final-review/offline-check-2.mjs → twin crash repro (pageerror: Model not loaded: twin; world.time frozen), pause overlay OK, act label OK, missiles in flight = 2",
+      "GLB binary parse → 22 models, 24,666 tris, max 3,748"
+    ],
+    "evidence_dir": "tmp/final-review/ (offline-report.json, report.before/after.json, sim-audit.log, A1–A4 / B1–B5 / C1–C4 screenshots)",
+    "not_covered": [
+      "no full 21-minute natural browser run (QA-01 makes 16:00+ unreachable); bosses verified via forced spawn",
+      "audio reviewed by code only (no listening test); Firefox/Safari/macOS/Linux not tested",
+      "restart residue tested 3× (project probe reports 10×)",
+      "high-density boss-fight frame rate not re-measured (balance.md §3.6 figures)"
+    ]
+  }
+}

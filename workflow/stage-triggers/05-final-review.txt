@@ -1,0 +1,1 @@
+请作为独立整游终审 QA 阅读 `.claude/skills/game-final-review/SKILL.md`，对照用户的原始需求（`docs/user-request.txt`）与策划案（`docs/PRD.md`），通过查码、复跑自动化测试与模拟、以及直接以 `file://` 打开 `dist/index.html` 的真机浏览器检验，全面审查成品游戏的质量与还原度，并将终审结论写入 `docs/final-review.json` 与 `docs/final-review.md`。严格只读，禁止修改游戏源码、资产或 PRD。

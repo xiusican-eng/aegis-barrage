@@ -1,0 +1,77 @@
+{
+  "pipeline_version": "v4.0",
+  "project_name": "aegis-barrage",
+  "packaged_at": "2026-11-28T07:34:38Z",
+  "overall_pass": true,
+  "checks": {
+    "neutral_project_name": {
+      "passed": true,
+      "detail": "ok"
+    },
+    "zero_forbidden_models": {
+      "passed": true,
+      "models_observed": [
+        "deepseek-v4-1-flash-261017",
+        "glm-5.4",
+        "k3.1-pro"
+      ],
+      "forbidden_models_found": {}
+    },
+    "zero_secrets_in_delivery": {
+      "passed": true,
+      "residual_leaks": {}
+    },
+    "zero_fake_budget_400": {
+      "passed": true,
+      "count": 0
+    },
+    "user_turns_within_limit": {
+      "passed": true,
+      "user_turn_count": 2,
+      "max_allowed": 3
+    },
+    "workflow_skills_included": {
+      "passed": true,
+      "required_skills": [
+        "game-prd-writer",
+        "game-prd-reviewer",
+        "game-asset-pipeline",
+        "game-blender-modeling",
+        "game-lookdev-3d",
+        "game-core-build",
+        "game-balance-playtest",
+        "game-visual-audit",
+        "game-final-review"
+      ],
+      "missing_skills": []
+    },
+    "game_build_exists": {
+      "passed": true,
+      "entry": "game/index.html",
+      "singlefile_doubleclick": true
+    },
+    "sim_isolation_clean": {
+      "passed": true,
+      "checked_files": 4,
+      "violations": []
+    },
+    "prd_and_review_present": {
+      "passed": true
+    }
+  },
+  "metrics": {
+    "trajectory_files": 7,
+    "total_flows": 1363,
+    "models_observed": [
+      "deepseek-v4-1-flash-261017",
+      "glm-5.4",
+      "k3.1-pro"
+    ],
+    "user_turn_count": 2,
+    "external_assets_count": 27,
+    "assets_licenses": [
+      "CC0",
+      "project-original"
+    ]
+  }
+}

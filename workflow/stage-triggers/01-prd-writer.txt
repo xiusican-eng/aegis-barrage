@@ -1,0 +1,3 @@
+{USER_TURN1}
+
+请先阅读 `.claude/skills/game-prd-writer/SKILL.md`，在当前空工作目录初始化项目策划并产出 `docs/PRD.md` 与 `docs/progress.md`，完成后提交 git。本阶段只做策划，不写游戏源码。

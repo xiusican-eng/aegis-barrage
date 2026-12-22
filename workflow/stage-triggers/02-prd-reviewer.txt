@@ -1,0 +1,1 @@
+请作为独立 PRD 评审员阅读 `.claude/skills/game-prd-reviewer/SKILL.md`，对照用户的原始需求（见 `docs/user-request.txt`）严格审阅 `docs/PRD.md`，将审核结论与必改意见写入 `docs/prd-review.json` 与 `docs/prd-review.md`。只评审，不修改 `docs/PRD.md`。
